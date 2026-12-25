@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planner Estudos 2027</title>
-<meta name="claude:search" content="Página inicial de um planner de estudos para 2027, com foco em TOPIK e TOEIC. A pessoa marca tarefas do dia, usa um cronômetro pomodoro, vê minutos da semana, calendário, o ano inteiro e a contagem para as provas. Visual rosa claro com cerejeiras e Seul no topo. Também: study planner, dashboard de estudos, agenda de coreano e inglês.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
+<meta name="claude:search" content="Página inicial de um planner de estudos para 2027, para qualquer matéria. A pessoa cadastra matérias e provas, marca tarefas do dia, usa um cronômetro pomodoro, vê minutos da semana, calendário, o ano inteiro e a contagem para as provas. Visual rosa claro com cerejeiras, colinas e lago ilustrados no topo. Também: study planner, dashboard de estudos, agenda de estudos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fbe9e7;--lado:#fae3e3;--card:#fff8f7;--ink:#3b1a20;--sub:#7d5359;--rosa:#efbcc3;--claro:#f5dcdd;--ac:#b8485c;--lin:#ecd3d3;--tit:"Source Serif 4",Georgia,"Noto Sans KR",serif}
+:root{color-scheme:light;--bg:#fbe9e7;--lado:#fae3e3;--card:#fff8f7;--ink:#3b1a20;--sub:#7d5359;--rosa:#efbcc3;--claro:#f5dcdd;--ac:#b8485c;--lin:#ecd3d3;--tit:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,"Noto Sans KR",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 h1,h2,h3{font-family:var(--tit);font-weight:600;line-height:1.15}
 h2{font-size:23px;display:flex;align-items:center;gap:14px}
@@ -33,7 +33,7 @@ nav a{display:flex;align-items:center;gap:14px;min-height:47px;padding:0 12px;co
 nav a:hover{background:#f7d6d8}nav a[aria-current]{background:#f4c6cc;font-weight:700}
 /* topo */
 .hero{position:relative;height:375px;padding:44px clamp(16px,3.4vw,46px);isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0 0 0 22%;z-index:-1;background:url(img/seul.jpg) right center/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+.hero::before{content:"";position:absolute;inset:0 0 0 22%;z-index:-1;background:url(img/topo.svg) right center/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
 .hero h1{font-size:clamp(38px,4.4vw,56px)}
 .hero h1+p{font:400 23px/1.3 var(--tit);color:#6f474e;margin-top:10px}
 .cita{margin:44px 0 0;background:#ecd6d5e0;border-radius:24px;padding:20px 32px 24px;width:min(413px,100%);font:italic 400 31px/1.34 var(--tit)}
@@ -66,7 +66,7 @@ nav a:hover{background:#f7d6d8}nav a[aria-current]{background:#f4c6cc;font-weigh
 .x{width:44px;font-size:22px;color:var(--sub);border-radius:50%;flex:none}.x:hover{background:var(--claro)}
 form{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--lin);padding-top:18px}
 form input,form select{min-height:46px;border:1px solid #cfa4a8;border-radius:14px;background:#fff;padding:8px 12px;font-size:16px}
-form input[type=text]{flex:1 1 200px}
+form input[type=text]{flex:1 1 200px}form select{max-width:180px}.nums span{overflow-wrap:anywhere}
 /* calendário */
 .mesn{display:flex}.mesn button{width:46px;font-size:22px;border-radius:50%}.mesn button:hover{background:var(--claro)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;margin-top:12px;font-size:19px}
@@ -74,7 +74,7 @@ form input[type=text]{flex:1 1 200px}
 .cal button{height:48px;width:48px;max-width:100%;margin:auto;padding:0;border-radius:50%;position:relative}.cal button:hover{background:var(--claro)}
 .cal .fora{color:#8f6b70}.cal .sel{box-shadow:inset 0 0 0 2px var(--ac)}.cal .hj{background:var(--ac);color:#fff;font-weight:700}.cal .hj.sel{box-shadow:inset 0 0 0 2px var(--ac),inset 0 0 0 4px #fff}
 .cal .p::after{content:"";position:absolute;left:50%;bottom:4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#cf6f7e}.cal .hj.p::after{background:#fff}
-.dica{background:linear-gradient(90deg,#f8d9db 58%,#f8d9db30),url(img/seul.jpg) 88% 40%/auto 125% #f8d9db}
+.dica{background:linear-gradient(90deg,#f8d9db 58%,#f8d9db30),url(img/topo.svg) 88% 40%/auto 125% #f8d9db}
 .dica h3{font-size:27px;margin-top:16px}.dica p{margin-top:10px;font-size:18px}.dica p+p{font-size:17px;max-width:250px}
 /* pomodoro */
 .pom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center;background:var(--claro)}
@@ -93,7 +93,7 @@ dialog{border:0;border-radius:24px;background:var(--card);color:inherit;padding:
 @media(max-width:1180px){.corpo{grid-template-columns:minmax(0,1fr)}#direita{grid-template-columns:1fr 1fr}}
 @media(min-width:1181px) and (max-width:1500px){.corpo{grid-template-columns:minmax(0,1fr) minmax(0,350px)}.prog{grid-template-columns:160px auto minmax(0,1fr);gap:0 22px}.anel{width:160px}.nums{padding-inline:20px}.cal button{width:42px;height:44px}}
 @media(max-width:900px){.app{display:block}aside{position:static;height:auto;border:0;padding:16px 0 8px}.marca{display:flex;align-items:center;gap:10px;padding:0 16px;margin:0 0 8px;text-align:left}.marca svg{width:40px;height:40px;margin:0}.marca span{margin-left:auto}nav ul,nav li{flex:none}nav{display:flex;overflow-x:auto;padding:0 12px}nav p{display:none}nav ul{display:flex}nav a{white-space:nowrap;border-radius:99px;font-size:16px;gap:8px;min-height:44px}nav svg.i{width:20px;height:20px}}
-@media(max-width:760px){.hero{height:auto;padding-block:26px 24px}.hero::before{inset:0;opacity:.55;background-position:62% center;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.acoes a{display:none}.acoes{top:22px}.hero h1{padding-right:66px}.hero h1+p{font-size:20px;color:var(--ink)}.cita{font-size:26px;padding:16px 22px 20px}
+@media(max-width:760px){.marca span{display:none}.hero{height:auto;padding-block:26px 24px}.hero::before{inset:0;opacity:.55;background-position:70% center;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}.acoes a{display:none}.acoes{top:22px}.hero h1{padding-right:66px}.hero h1+p{font-size:20px;color:var(--ink)}.cita{font-size:26px;padding:16px 22px 20px}
 #direita,.duas,.pom{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:130px minmax(0,1fr);gap:20px}.anel{width:130px}.anel b{font-size:32px}.anel div{font-size:14px}.nums{border-right:0;padding:4px 0 4px 20px}.semana{grid-column:1/-1}.card{padding:22px 18px}#lista li{flex-wrap:wrap;gap:8px}#lista label{flex:1 1 calc(100% - 60px);gap:14px;padding:0}#lista .pil{margin-left:48px}#lista .x{order:-1;margin-left:auto;order:0}.anog{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.barras div{height:96px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -101,7 +101,7 @@ dialog{border:0;border-radius:24px;background:var(--card);color:inherit;padding:
 <body>
 <div class="app">
 <aside>
-<a class="marca" href="#hoje"><svg viewBox="0 0 64 64" fill="#f3b9c1" stroke="#cf7c88" stroke-width="2" aria-hidden="true" id="flor"></svg><b>Estudos 2027</b><span class="sub">TOPIK e TOEIC</span></a>
+<a class="marca" href="#hoje"><svg viewBox="0 0 64 64" fill="#f3b9c1" stroke="#cf7c88" stroke-width="2" aria-hidden="true" id="flor"></svg><b>Estudos 2027</b><span class="sub">Meu planner do ano</span></a>
 <nav id="nav"></nav>
 </aside>
 <main>
@@ -114,7 +114,7 @@ dialog{border:0;border-radius:24px;background:var(--card);color:inherit;padding:
 <div class="nums"><div><b id="seq"></b>em sequência</div><div><b id="falta"></b><span id="faltaq"></span></div></div>
 <div class="semana"><p class="sub" id="minutos"></p><div class="barras" id="barras"></div></div></div></section>
 <section class="card" id="tarefas"><div class="cab"><h2><svg class="i"><use href="#i-check"/></svg><span id="ttit">Minhas tarefas</span></h2><span class="sub" id="resta" role="status"></span></div><ul id="lista"></ul>
-<form id="nova"><input type="text" id="tn" placeholder="Nova tarefa" aria-label="Nova tarefa" maxlength="90" required><select id="ta" aria-label="Matéria"><option>TOPIK</option><option>TOEIC</option><option>Outros</option></select><input type="number" id="tm" min="5" max="300" value="30" aria-label="Minutos" style="width:84px"><button class="pil">Incluir</button></form></section>
+<form id="nova"><input type="text" id="tn" placeholder="Nova tarefa" aria-label="Nova tarefa" maxlength="90" required><select id="ta" aria-label="Matéria"></select><input type="number" id="tm" min="5" max="300" value="30" aria-label="Minutos" style="width:84px"><button class="pil">Incluir</button></form></section>
 </div>
 <div class="col" id="direita">
 <section class="card" id="calendario"><div class="cab"><h2 id="mes"></h2><div class="mesn"><button id="ant" aria-label="Mês anterior">‹</button><button id="prox" aria-label="Próximo mês">›</button></div></div><div class="cal" id="cal"></div></section>
@@ -122,8 +122,8 @@ dialog{border:0;border-radius:24px;background:var(--card);color:inherit;padding:
 </div>
 <section class="card pom todo" id="pomodoro"><div><h2><svg class="i"><use href="#i-relogio"/></svg>Pomodoro</h2><p style="margin-top:10px;font-size:18px" id="foco" role="status"></p><div class="bts" id="durs"></div><div class="bts"><button class="pil f" id="play">Iniciar</button><button class="pil" id="zera">Recomeçar</button></div></div><div id="rel">25:00</div></section>
 <section class="card todo" id="ano"><div class="cab"><h2><svg class="i"><use href="#i-ano"/></svg>Ano 2027</h2><p class="sub">Rosa: dia com tarefas. Vinho: dia estudado. Escuro: prova.</p></div><div class="anog" id="anog"></div></section>
-<div class="duas todo"><section class="card" id="provas"><h2><svg class="i"><use href="#i-prova"/></svg>Provas</h2><div id="pvs" style="margin-top:14px"></div></section>
-<section class="card" id="materias"><h2><svg class="i"><use href="#i-livros"/></svg>Matérias</h2><div id="mats" style="margin-top:14px"></div></section></div>
+<div class="duas todo"><section class="card" id="provas"><h2><svg class="i"><use href="#i-prova"/></svg>Provas</h2><div id="pvs" style="margin-top:14px"></div><form id="fprova"><input type="text" id="pn" placeholder="Nome da prova" aria-label="Nome da prova" maxlength="50" required><input type="date" id="pd" aria-label="Data da prova" required><button class="pil">Incluir</button></form></section>
+<section class="card" id="materias"><h2><svg class="i"><use href="#i-livros"/></svg>Matérias</h2><div id="mats" style="margin-top:14px"></div><form id="fmat"><input type="text" id="mn" placeholder="Nova matéria" aria-label="Nova matéria" maxlength="40" required><button class="pil">Incluir</button></form></section></div>
 </div>
 </main>
 </div>
@@ -138,11 +138,14 @@ $('#flor').innerHTML=[0,72,144,216,288].map(a=>`<path transform="rotate(${a} 32 
 const NAV=[['Meu dia',[['hoje','Hoje','sol'],['tarefas','Tarefas','check'],['pomodoro','Pomodoro','relogio']]],['Acompanhar',[['progresso','Progresso','alvo'],['calendario','Calendário','cal'],['ano','Ano 2027','ano']]],['Planejar',[['provas','Provas','prova'],['materias','Matérias','livros']]]];
 $('#nav').innerHTML=NAV.map(([g,l])=>`<p>${g}</p><ul>${l.map(([h,n,i])=>`<li><a href="#${h}"><svg class="i"><use href="#i-${i}"/></svg>${n}</a></li>`).join('')}</ul>`).join('');
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],SEM=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'],L='DSTQQSS';
-const DICAS=[['-(으)ㅂ시다','vamos (convite)','같이 공부합시다: vamos estudar juntos.'],['-고 싶다','querer fazer','한국에 가고 싶어요: quero ir à Coreia.'],['-(으)ㄹ 수 있다','poder, conseguir','한국어를 할 수 있어요: sei falar coreano.'],['by + prazo','até, no máximo em','Send it by Friday: envie até sexta.'],['-아/어야 하다','ter que','매일 연습해야 해요: preciso praticar todo dia.'],['-(으)면','se, quando','시간이 있으면 만나요: se tiver tempo, nos vemos.'],['although / despite','embora / apesar de','Although pede frase; despite pede substantivo.'],['-기 때문에','porque','비가 오기 때문에 집에 있어요: estou em casa porque chove.']];
+const DICAS=[['Lembrar, não reler','Feche o material e escreva o que ficou','O que você não lembrar é o que precisa revisar.'],['Revisão espaçada','Volte ao assunto em dias diferentes','Por exemplo: 1, 7 e 30 dias depois.'],['Misture assuntos','Alterne tipos de exercício','Isso treina a escolher o método certo.'],['Explique em voz alta','Como se ensinasse a alguém','Onde travar, ainda falta entender.'],['Anote seus erros','Questão, motivo e correção','Releia a lista antes da próxima prova.'],['Tarefa pequena','Defina o fim antes de começar','Prefira 10 questões a estudar o capítulo.'],['Proteja o sono','Dormir ajuda a fixar o que estudou','Evite trocar a noite por mais horas.']];
 const pad=n=>String(n).padStart(2,'0'),K=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,D=k=>{const[a,m,d]=k.split('-');return new Date(a,m-1,d)},mais=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),difd=(a,b)=>Math.round((a-b)/864e5),cap=s=>s[0].toUpperCase()+s.slice(1),pl=(n,s)=>n+' '+s+(n===1?'':'s');
 let hoje=K(new Date()),sel=hoje,vis=D(hoje),CH='estudos2027';
-let S={nome:'',t:[{n:'Passado, futuro, -고 있다, -아/어 있다',a:'TOPIK',m:60,d:hoje,ok:0},{n:'1 rodada de cartões',a:'TOPIK',m:10,d:hoje,ok:0}],s:{},p:{TOPIK:'2027-03-20',TOEIC:''}};
-try{const g=JSON.parse(localStorage.getItem(CH)||'null');if(g&&g.t)S={...S,...g}}catch{}
+let S={nome:'',t:[],s:{},m:[],pv:[]};
+try{const g=JSON.parse(localStorage.getItem(CH)||'null');if(g&&g.t){S={...S,...g};
+ if(g.p){ // versão anterior: remove só o conteúdo de exemplo e mantém o que foi digitado
+  S.t=g.t.filter(t=>!['1 rodada de cartões'].includes(t.n)&&!t.n.startsWith('Passado, futuro, -'));S.m=[...new Set(S.t.map(t=>t.a))].filter(a=>a!=='Outros');
+  S.pv=Object.entries(g.p).filter(([n,d])=>d&&!(n==='TOPIK'&&d==='2027-03-20')).map(([n,d])=>({n,d}));delete S.p}}}catch{}
 const guarda=()=>{try{localStorage.setItem(CH,JSON.stringify(S))}catch{}};
 const min=(k,a)=>S.t.reduce((x,t)=>x+(t.ok&&t.d===k&&(!a||t.a===a)?t.m:0),0)+(a?0:S.s[k]||0);
 let P={dur:25,fim:0,rest:25*60,alvo:null},tique;
@@ -157,8 +160,8 @@ function desenha(){
  $('#data').textContent=`${SEM[n.getDay()]}, ${n.getDate()} de ${MES[n.getMonth()]}`;
  $('#feitas').textContent=f+'/'+T.length;$('#arco').setAttribute('stroke-dasharray',`${T.length?f/T.length*100:0} 100`);
  let s=0,d=D(hoje);if(!min(hoje))d=mais(d,-1);while(min(K(d))){s++;d=mais(d,-1)}$('#seq').textContent=pl(s,'dia');
- const px=Object.entries(S.p).filter(([,k])=>k>=hoje&&k).sort((a,b)=>a[1]<b[1]?-1:1)[0];
- $('#falta').textContent=px?pl(difd(D(px[1]),D(hoje)),'dia'):'Sem data';$('#faltaq').textContent=px?'até o '+px[0]:'de prova';
+ const px=S.pv.filter(x=>x.d>=hoje).sort((a,b)=>a.d<b.d?-1:1)[0];
+ $('#falta').textContent=px?pl(difd(D(px.d),D(hoje)),'dia'):'Sem data';$('#faltaq').textContent=px?'até '+px.n:'de prova';
  const W=[...Array(7)].map((_,i)=>mais(D(hoje),i-6)),M=W.map(x=>min(K(x))),mx=Math.max(...M,60),to=M.reduce((a,b)=>a+b,0);
  $('#minutos').textContent=to?`${to} min nos últimos 7 dias`:'Seus minutos de estudo aparecem aqui';
  $('#barras').innerHTML=W.map((x,i)=>`<div class="${i===6?'h':''}" title="${M[i]} min"><i style="height:${M[i]/mx*72}%"></i>${L[x.getDay()]}</div>`).join('');
@@ -166,13 +169,14 @@ function desenha(){
  $('#ttit').textContent=sel===hoje?'Minhas tarefas':`Tarefas de ${ds.getDate()} de ${MES[ds.getMonth()]}`;
  $('#resta').textContent=r?`Faltam uns ${r} min`:V.length?'Tudo feito':'';
  let pri=1;$('#lista').innerHTML=V.map(t=>{const i=S.t.indexOf(t),c=t.ok?'':`<button class="pil${pri?'':' s'}" data-vai="${i}">Começar</button>`;if(!t.ok)pri=0;return`<li class="${t.ok?'ok':''}"><label for="t${i}"><input type="checkbox" id="t${i}" data-t="${i}"${t.ok?' checked':''}><span><b>${esc(t.n)}</b><span class="sub">${esc(t.a)}, ${+t.m} min</span></span></label>${c}<button class="x" data-x="${i}" aria-label="Remover ${esc(t.n)}">×</button></li>`}).join('')||'<li class="sub">Nenhuma tarefa neste dia. Inclua a primeira abaixo.</li>';
- const com=new Set(S.t.map(t=>t.d)),pr=new Set(Object.values(S.p)),i0=new Date(vis.getFullYear(),vis.getMonth(),1);
+ const com=new Set(S.t.map(t=>t.d)),pr=new Set(S.pv.map(x=>x.d)),i0=new Date(vis.getFullYear(),vis.getMonth(),1);
  $('#mes').textContent=`${cap(MES[vis.getMonth()])} de ${vis.getFullYear()}`;
  const ini=mais(i0,-i0.getDay()),lin=Math.ceil((i0.getDay()+new Date(vis.getFullYear(),vis.getMonth()+1,0).getDate())/7);
  $('#cal').innerHTML=[...L].map(c=>`<span>${c}</span>`).join('')+[...Array(lin*7)].map((_,i)=>{const x=mais(ini,i),k=K(x);return`<button data-d="${k}" aria-pressed="${k===sel}" aria-label="${x.getDate()} de ${MES[x.getMonth()]}" class="${x.getMonth()!==vis.getMonth()?'fora ':''}${k===hoje?'hj ':''}${k===sel?'sel ':''}${com.has(k)||pr.has(k)?'p':''}">${x.getDate()}</button>`}).join('');
  $('#anog').innerHTML=MES.map((m,j)=>`<button data-m="${j}" aria-label="Abrir ${m} no calendário"><h3>${cap(m)}</h3><div class="pts">${'<i class="v"></i>'.repeat(new Date(2027,j,1).getDay())}${[...Array(new Date(2027,j+1,0).getDate())].map((_,i)=>{const k=`2027-${pad(j+1)}-${pad(i+1)}`;return`<i class="${pr.has(k)?'pr':min(k)?'e':com.has(k)?'t':''}${k===hoje?' hj':''}"></i>`}).join('')}</div></button>`).join('');
- $('#pvs').innerHTML=Object.entries(S.p).map(([n,k])=>{const x=k?difd(D(k),D(hoje)):null;return`<div class="pv"><b>${n}</b><input type="date" id="p-${n}" data-p="${n}" value="${esc(k)}" aria-label="Data do ${n}"><p class="sub">${x===null?'Escolha a data da prova.':x>0?`Faltam ${pl(x,'dia')}, ou ${pl(Math.floor(x/7),'semana')}.`:x===0?'É hoje!':'Já passou. Escolha a próxima data.'}</p></div>`}).join('');
- $('#mats').innerHTML=[['Coreano','TOPIK'],['Inglês','TOEIC']].map(([n,a])=>{const l=S.t.filter(t=>t.a===a),q=l.filter(t=>t.ok),m=q.reduce((s,t)=>s+t.m,0);return`<div class="pv"><b>${n}</b><span>${a}</span><p class="sub">${l.length?`${q.length} de ${pl(l.length,'tarefa')}, ${m} min estudados.`:'Nenhuma tarefa ainda.'}</p></div>`}).join('');
+ $('#pvs').innerHTML=S.pv.map((v,i)=>({v,i})).sort((a,b)=>a.v.d<b.v.d?-1:1).map(({v,i})=>{const x=difd(D(v.d),D(hoje));return`<div class="pv"><b>${esc(v.n)}</b><button class="x" data-xp="${i}" aria-label="Remover ${esc(v.n)}">×</button><p class="sub">${D(v.d).toLocaleDateString('pt-BR')}. ${x>0?(x===1?'Falta ':'Faltam ')+pl(x,'dia')+'.':x===0?'É hoje!':'Já passou.'}</p></div>`}).join('')||'<p class="sub" style="padding-bottom:18px">Inclua uma prova ou entrega para ver a contagem de dias.</p>';
+ $('#mats').innerHTML=S.m.map((a,i)=>{const l=S.t.filter(t=>t.a===a),q=l.filter(t=>t.ok),m=q.reduce((s,t)=>s+t.m,0);return`<div class="pv"><b>${esc(a)}</b><button class="x" data-xm="${i}" aria-label="Remover ${esc(a)}">×</button><p class="sub">${l.length?`${q.length} de ${pl(l.length,'tarefa')}, ${m} min estudados.`:'Nenhuma tarefa ainda.'}</p></div>`}).join('')||'<p class="sub" style="padding-bottom:18px">Inclua suas matérias. Elas aparecem ao criar tarefas.</p>';
+ const at=$('#ta').value;$('#ta').innerHTML=['Geral',...S.m].map(a=>`<option>${esc(a)}</option>`).join('');if(['Geral',...S.m].includes(at))$('#ta').value=at;
  const dc=DICAS[((difd(D(hoje),new Date(2026,11,25))%DICAS.length)+DICAS.length)%DICAS.length];$('#dica').innerHTML=`<h3 class="risco">${dc[0]}</h3><p>${dc[1]}</p><p>${dc[2]}</p>`;
 }
 const salva=()=>{guarda();desenha()};
@@ -180,18 +184,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(v.d){sel=v.d;vis=D(sel);desenha();$(`[data-d="${sel}"]`).focus({preventScroll:true})}
  else if(v.m){vis=new Date(2027,+v.m,1);desenha();$('#calendario').scrollIntoView({block:'center'})}
  else if(v.x){const t=S.t.splice(+v.x,1)[0];if(P.alvo===t)arma(25,null);salva()}
+ else if(v.xp){S.pv.splice(+v.xp,1);salva()}
+ else if(v.xm){S.m.splice(+v.xm,1);salva()}
  else if(v.vai){const t=S.t[+v.vai];arma(t.m,t);liga();$('#pomodoro').scrollIntoView({block:'center'})}
  else if(v.dur)arma(+v.dur,null);
  else if(b.id==='play')liga();else if(b.id==='zera')arma(P.dur,P.alvo);
  else if(b.id==='ant'||b.id==='prox'){vis=new Date(vis.getFullYear(),vis.getMonth()+(b.id==='ant'?-1:1),1);desenha()}
  else if(b.id==='perfil'){$('#nome').value=S.nome;$('#dlg').showModal()}});
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
-document.addEventListener('change',e=>{const v=e.target.dataset;if(v.t){const i=v.t;S.t[i].ok=e.target.checked?1:0;if(P.alvo===S.t[i])arma(25,null);salva();$('#t'+i)?.focus({preventScroll:true})}else if(v.p){S.p[v.p]=e.target.value;salva()}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nova'){const n=$('#tn').value.trim();if(!n)return;S.t.push({n,a:$('#ta').value,m:+$('#tm').value||30,d:sel,ok:0});$('#tn').value='';salva();$('#tn').focus()}else{S.nome=$('#nome').value.trim();$('#dlg').close();salva()}});
+document.addEventListener('change',e=>{const v=e.target.dataset;if(v.t){const i=v.t;S.t[i].ok=e.target.checked?1:0;if(P.alvo===S.t[i])arma(25,null);salva();$('#t'+i)?.focus({preventScroll:true})}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='nova'){const n=$('#tn').value.trim();if(!n)return;S.t.push({n,a:$('#ta').value,m:+$('#tm').value||30,d:sel,ok:0});$('#tn').value='';salva();$('#tn').focus()}else if(e.target.id==='fprova'){const n=$('#pn').value.trim(),d=$('#pd').value;if(!n||!d)return;S.pv.push({n,d});e.target.reset();salva();$('#pn').focus()}else if(e.target.id==='fmat'){const n=$('#mn').value.trim();if(!n)return;if(!S.m.includes(n)&&n!=='Geral')S.m.push(n);e.target.reset();salva();$('#mn').focus()}else{S.nome=$('#nome').value.trim();$('#dlg').close();salva()}});
 const marca=()=>{const h=location.hash||'#hoje';document.querySelectorAll('nav a').forEach(a=>a.hash===h?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('hashchange',marca);
 setInterval(()=>{const k=K(new Date());if(k!==hoje){if(sel===hoje)sel=k;hoje=k;desenha()}},30000);
-const inicia=d=>{if(d?.S?.t){S=d.S;sel=d.sel||hoje}arma(25,null);marca();desenha();if(d?.P){const a=d.P.i>=0?S.t[d.P.i]:null;arma(d.P.dur,a);P.rest=d.P.rest;P.fim=d.P.fim;if(P.fim)tique=setInterval(anda,500);mostra()}if(d?.tn)$('#tn').value=d.tn};
+const inicia=d=>{if(d?.S?.t){S={...S,...d.S};sel=d.sel||hoje}arma(25,null);marca();desenha();if(d?.P){const a=d.P.i>=0?S.t[d.P.i]:null;arma(d.P.dur,a);P.rest=d.P.rest;P.fim=d.P.fim;if(P.fim)tique=setInterval(anda,500);mostra()}if(d?.tn)$('#tn').value=d.tn};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,sel,tn:$('#tn').value,P:{dur:P.dur,rest:P.rest,fim:P.fim,i:S.t.indexOf(P.alvo)}}));
 if(hot?.ready)hot.ready(inicia);else inicia(hot?.data);
 }
