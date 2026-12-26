@@ -25,7 +25,14 @@ function migra(){R=le(CR)||{};pend=le(CS)||{};const g=le('estudos2027');if(!g?.t
 const materias=()=>['Geral',...new Set(todos('mat').map(m=>m.n).filter(n=>n!=='Geral'))];
 const opMat=(s,at=s?.value)=>{if(!s)return;const l=materias();s.innerHTML=l.map(a=>`<option>${esc(a)}</option>`).join('');if(l.includes(at))s.value=at};
 const estudo=()=>[...todos('tar').filter(t=>t.ok),...todos('ses')],min=k=>estudo().reduce((s,x)=>s+(x.d===k?+x.m:0),0);
-const seq=()=>{const ds=new Set(estudo().map(x=>x.d));let s=0,d=D(hoje);if(!ds.has(hoje))d=mais(d,-1);while(ds.has(K(d))){s++;d=mais(d,-1)}return s};
+// a sequência conta dias úteis: fim de semana sem estudo não quebra, e com estudo soma
+const util=d=>d.getDay()%6>0;
+const seq=()=>{const ds=new Set(estudo().map(x=>x.d));let s=0,d=D(hoje);if(!ds.has(hoje))d=mais(d,-1);for(;;d=mais(d,-1)){if(ds.has(K(d)))s++;else if(util(d))break}return s};
+// rotina: tarefa que se repete nos dias úteis; só vira registro próprio quando a pessoa marca ou começa
+const virtuais=k=>util(D(k))?todos('rot').filter(r=>k>=r.d&&!R[r.id+'_'+k]&&!r.ex?.includes(k)).map(r=>({id:r.id+'_'+k,k:'tar',n:r.n,a:r.a,m:r.m,d:k,ok:0,rot:r.id,c:r.c})):[];
+const tarefasDe=k=>[...todos('tar').filter(t=>t.d===k),...virtuais(k)].sort((a,b)=>(a.c||0)-(b.c||0));
+const tarefa=id=>{if(R[id])return R[id];const i=id.lastIndexOf('_');return i<0?null:virtuais(id.slice(i+1)).find(t=>t.id===id)};
+const pulaTarefa=id=>{const t=tarefa(id);if(!t)return;const r=t.rot&&R[t.rot],antes=R[id];if(!r)return tira(id);if(antes){delete R[id];pend[id]=1}poe({...r,ex:[...(r.ex||[]),t.d]});avisa('Removida só deste dia. Para encerrar a rotina, vá ao Painel.',()=>{const q=R[r.id];if(q)poe({...q,ex:q.ex.filter(d=>d!==t.d)});if(antes)poe(antes);atualiza()})};
 const venc=()=>todos('car').filter(c=>c.px<=hoje);
 // cronômetro: continua contando ao trocar de página ou recarregar
 let P={dur:25,rest:1500,fim:0,tar:'',a:'Geral',pausa:0},tique,recado='';
