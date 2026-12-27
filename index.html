@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planner Estudos 2027</title>
-<meta name="claude:search" content="Página inicial de um planner de estudos para 2027, para qualquer matéria. O início mostra progresso, tarefas, calendário e dica do dia; o menu leva a pomodoro, painel do ano, livros, leitura, resumos, cartões, provas e trabalhos, quiz, conversa e simulados. Visual rosa claro com ilustração no topo, e um painel de aparência troca paleta, modo escuro, imagem ou foto, fontes e frase. Também: study planner, dashboard de estudos, agenda de estudos.">
+<meta name="claude:search" content="Página inicial de um planner de estudos para 2027, para qualquer matéria. O início mostra progresso, tarefas, calendário e dica do dia; o menu leva a pomodoro, painel do ano, livros, leitura, resumos, cartões, provas e trabalhos, quiz, conversa, grade de aulas, notas, faltas e feriados. Visual rosa claro com ilustração no topo, e um painel de aparência troca paleta, modo escuro, imagem ou foto, fontes e frase. Também: study planner, dashboard de estudos, agenda de estudos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500..700&family=Figtree:wght@400;500;600;700&family=Lato:wght@400;700&family=Lora:ital,wght@0,400..700;1,400..600&family=Nunito:wght@400;600;700&family=Outfit:wght@400;600;700&family=Playfair+Display:ital,wght@0,500..700;1,500..600&family=Quicksand:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Young+Serif&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -24,7 +24,7 @@
 <div class="prog"><div class="anel"><svg viewBox="0 0 200 200" fill="none" stroke-width="17"><circle cx="100" cy="100" r="91" style="stroke:var(--claro)"/><circle id="arco" cx="100" cy="100" r="91" style="stroke:var(--mid)" pathLength="100"/></svg><div><b id="feitas"></b>tarefas hoje</div></div>
 <div class="nums"><div><b id="seq"></b>em sequência</div><div><b id="falta"></b><span id="faltaq"></span></div></div>
 <div class="semana"><p class="sub" id="minutos"></p><div class="barras" id="barras"></div></div></div></section>
-<section class="card"><div class="cab"><h2><svg class="i"><use href="#i-check"/></svg><span id="ttit">Minhas tarefas</span></h2><span class="sub" id="resta" role="status"></span></div><ul id="lista"></ul>
+<section class="card"><div class="cab"><h2><svg class="i"><use href="#i-check"/></svg><span id="ttit">Minhas tarefas</span></h2><span class="sub" id="resta" role="status"></span></div><p id="aulasdia" style="margin-top:12px;font-weight:600" hidden></p><ul id="lista"></ul>
 <form id="nova"><input type="text" id="tn" placeholder="Nova tarefa" aria-label="Nova tarefa" maxlength="90" required><select id="ta" aria-label="Matéria"></select><input type="number" id="tm" min="5" max="300" value="30" aria-label="Minutos" style="width:84px"><button class="pil">Incluir</button><label for="tr" class="ck" style="display:flex;flex:1 1 100%;gap:10px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" id="tr">Repetir em todos os dias úteis</label></form></section>
 </div>
 <div class="col" id="direita">

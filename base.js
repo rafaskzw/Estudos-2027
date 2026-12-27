@@ -26,7 +26,11 @@ const materias=()=>['Geral',...new Set(todos('mat').map(m=>m.n).filter(n=>n!=='G
 const opMat=(s,at=s?.value)=>{if(!s)return;const l=materias();s.innerHTML=l.map(a=>`<option>${esc(a)}</option>`).join('');if(l.includes(at))s.value=at};
 const estudo=()=>[...todos('tar').filter(t=>t.ok),...todos('ses')],min=k=>estudo().reduce((s,x)=>s+(x.d===k?+x.m:0),0);
 // a sequência conta dias úteis: fim de semana sem estudo não quebra, e com estudo soma
-const util=d=>d.getDay()%6>0;
+// feriados nacionais do Brasil em 2027; o terceiro campo marca ponto facultativo
+const FER=[['2027-01-01','Confraternização Universal'],['2027-02-08','Carnaval',1],['2027-02-09','Carnaval',1],['2027-03-26','Sexta-feira Santa'],['2027-04-21','Tiradentes'],['2027-05-01','Dia do Trabalho'],['2027-05-27','Corpus Christi',1],['2027-09-07','Independência'],['2027-10-12','Nossa Senhora Aparecida'],['2027-11-02','Finados'],['2027-11-15','Proclamação da República'],['2027-11-20','Consciência Negra'],['2027-12-25','Natal']];
+const folga=k=>{const f=todos('fol').find(f=>k>=f.d&&k<=f.f);if(f)return f.n;const n=FER.find(f=>f[0]===k);return n&&!(R.cfg?.estudo||[]).includes(k)?n[1]:''};
+const util=d=>d.getDay()%6>0&&!folga(K(d));
+const aulasDe=d=>todos('aul').filter(a=>a.dia===d).sort((a,b)=>a.i<b.i?-1:1);
 const seq=()=>{const ds=new Set(estudo().map(x=>x.d));let s=0,d=D(hoje);if(!ds.has(hoje))d=mais(d,-1);for(;;d=mais(d,-1)){if(ds.has(K(d)))s++;else if(util(d))break}return s};
 // rotina: tarefa que se repete nos dias úteis; só vira registro próprio quando a pessoa marca ou começa
 const virtuais=k=>util(D(k))?todos('rot').filter(r=>k>=r.d&&!R[r.id+'_'+k]&&!r.ex?.includes(k)).map(r=>({id:r.id+'_'+k,k:'tar',n:r.n,a:r.a,m:r.m,d:k,ok:0,rot:r.id,c:r.c})):[];
