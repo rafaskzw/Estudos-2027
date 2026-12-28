@@ -23,6 +23,8 @@ function migra(){R=le(CR)||{};pend=le(CS)||{};const g=le('estudos2027');if(!g?.t
  g.t.filter(t=>!x||t.n!=='1 rodada de cartões'&&!t.n.startsWith('Passado, futuro, -')).forEach(t=>poe({k:'tar',n:t.n,a:t.a,m:t.m,d:t.d,ok:t.ok}));
  (g.m||[]).forEach(n=>poe({k:'mat',n}));(g.pv||[]).forEach(p=>poe({k:'pv',n:p.n,d:p.d}));Object.entries(g.s||{}).forEach(([d,m])=>poe({k:'ses',a:'Geral',m,d}));if(g.nome)poe({id:'cfg',k:'cfg',nome:g.nome});try{localStorage.removeItem('estudos2027')}catch{}}
 const materias=()=>['Geral',...new Set(todos('mat').map(m=>m.n).filter(n=>n!=='Geral'))];
+// cada matéria ganha uma das cinco cores da combinação
+const corMat=a=>Math.max(0,materias().indexOf(a)-1)%5+1;
 const opMat=(s,at=s?.value)=>{if(!s)return;const l=materias();s.innerHTML=l.map(a=>`<option>${esc(a)}</option>`).join('');if(l.includes(at))s.value=at};
 const estudo=()=>[...todos('tar').filter(t=>t.ok),...todos('ses')],min=k=>estudo().reduce((s,x)=>s+(x.d===k?+x.m:0),0);
 // a sequência conta dias úteis: fim de semana sem estudo não quebra, e com estudo soma
