@@ -15,9 +15,10 @@ function inicio(){
  const W=[...Array(7)].map((_,i)=>mais(D(hoje),i-6)),M=W.map(a=>min(K(a))),mx=Math.max(...M,60),to=M.reduce((a,b)=>a+b,0);
  $('#minutos').textContent=to?`${to} min nos últimos 7 dias`:'Seus minutos de estudo aparecem aqui';$('#barras').innerHTML=W.map((a,i)=>`<div class="${i===6?'h':''}" title="${M[i]} min"><i style="height:${M[i]/mx*72}%"></i>${L[a.getDay()]}</div>`).join('');
  const Q=tarefasDe(sel),r=Q.reduce((a,t)=>a+(t.ok?0:+t.m),0);$('#ttit').textContent=sel===hoje?'Minhas tarefas':'Tarefas de '+br(sel);$('#resta').textContent=r?`Faltam uns ${r} min`:Q.length?'Tudo feito':'';
- const au=sel===hoje?todos('mod').map(m=>[m,ritmo(m)]).filter(a=>a[1]?.n):[];$('#aulasdia').innerHTML=au.length?'Aulas para hoje: '+au.map(([m,q])=>`<a href="#aulas">${q.n} de ${esc(m.a)}</a>`).join(', '):'';$('#aulasdia').hidden=!au.length;
+ const md=sel===hoje?todos('mod'):[],au=new Map(),tv=md.filter(m=>m.at&&!m.atv&&m.i<=hoje).sort((a,b)=>a.e<b.e?-1:1);md.forEach(m=>{const q=ritmo(m)?.n;if(q)au.set(m.a,(au.get(m.a)||0)+q)});
+ $('#aulasdia').innerHTML=[au.size?'Aulas para hoje: '+[...au].map(([a,q])=>`<a href="#aulas">${q} de ${esc(a)}</a>`).join(', '):'',tv.length?'Atividades abertas: '+tv.map(m=>`<a href="#aulas">${esc(m.a)}, ${esc(m.n.toLowerCase())}</a>${m.e<hoje?' (atrasada)':m.e===hoje?' (vence hoje)':''}`).join('; '):''].filter(Boolean).join('<br>');$('#aulasdia').hidden=!au.size&&!tv.length;
  let pri=1;$('#lista').innerHTML=Q.map(t=>{const c=t.ok?'':`<button class="pil${pri?'':' s'}" data-vai="${t.id}">Começar</button>`;if(!t.ok)pri=0;return`<li class="${t.ok?'ok':''}"><label for="t${t.id}"><input type="checkbox" id="t${t.id}" data-t="${t.id}"${t.ok?' checked':''}><span><b>${esc(t.n)}</b><span class="sub">${esc(t.a)}, ${+t.m} min${t.rot?', rotina':''}</span></span></label>${c}<button class="x" data-ac="tiraT" data-id="${t.id}" aria-label="Remover ${esc(t.n)}">×</button></li>`}).join('')||`<li class="sub">${util(D(sel))?'Nenhuma tarefa neste dia. Inclua a primeira abaixo.':(folga(sel)?'Folga: '+esc(folga(sel)):'Fim de semana livre')+'. Se quiser estudar, inclua uma tarefa.'}</li>`;
- opMat($('#ta'));const com=new Set([...tar,...todos('pv')].map(t=>t.d)),i0=new Date(vis.getFullYear(),vis.getMonth(),1),ini=mais(i0,-i0.getDay()),lin=Math.ceil((i0.getDay()+new Date(vis.getFullYear(),vis.getMonth()+1,0).getDate())/7);
+ opMat($('#ta'));const com=new Set([...tar,...todos('pv')].map(t=>t.d).concat(todos('mod').filter(m=>m.e&&!feito(m)).map(m=>m.e))),i0=new Date(vis.getFullYear(),vis.getMonth(),1),ini=mais(i0,-i0.getDay()),lin=Math.ceil((i0.getDay()+new Date(vis.getFullYear(),vis.getMonth()+1,0).getDate())/7);
  $('#mes').textContent=`${cap(MES[vis.getMonth()])} de ${vis.getFullYear()}`;
  $('#cal').innerHTML=[...L].map(c=>`<span>${c}</span>`).join('')+[...Array(lin*7)].map((_,i)=>{const d=mais(ini,i),k=K(d);return`<button data-d="${k}" aria-pressed="${k===sel}" aria-label="${d.getDate()} de ${MES[d.getMonth()]}${folga(k)?', '+esc(folga(k)):''}" title="${esc(folga(k))}" class="${folga(k)?'fg ':''}${d.getMonth()!==vis.getMonth()?'fora ':''}${k===hoje?'hj ':''}${k===sel?'sel ':''}${com.has(k)||virtuais(k).length?'p':''}">${d.getDate()}</button>`}).join('');
  const dc=DICAS[((difd(D(hoje),new Date(2027,0,1))%7)+7)%7];$('#dica').innerHTML=`<h3 class="risco">${dc[0]}</h3><p>${dc[1]}</p><p>${dc[2]}</p>`}
@@ -42,6 +43,9 @@ document.addEventListener('change',e=>{const t=e.target,v=t.dataset;
  else if(v.niv)poe({...R[v.niv],st:+t.value});
  else if(v.ct){const p=R[v.ct];poe({...p,ct:p.ct.map((c,j)=>j===+v.j?{...c,ok:t.checked?1:0}:c)})}
  else if(v.cfg)poe({...R.cfg,id:'cfg',k:'cfg',[v.cfg]:t.value===''?7:Math.max(+t.min,Math.min(+t.max,+t.value))});
+ else if(v.atv)poe({...R[v.atv],atv:t.checked?1:0});
+ else if(v.tot){const m=R[v.tot],n=Math.max(0,Math.min(60,Math.round(+t.value)||0));poe({...m,tot:n,v:Math.min(m.v,n)})}
+ else if(v.cini){if(t.value)semanas(v.cini).forEach(m=>poe({...m,i:K(mais(D(t.value),7*(m.sem-1))),e:K(mais(D(t.value),7*m.sem-1))}))}
  else if(v.mod)poe(vistas(R[v.mod],Math.round(+t.value)||0));
  else if(v.nota)poe({...R[v.nota],v:t.value===''?null:Math.max(0,Math.min(10,+t.value))});
  else if(v.fer){const e=(R.cfg?.estudo||[]).filter(d=>d!==v.fer);poe({...R.cfg,id:'cfg',k:'cfg',estudo:t.checked?e:[...e,v.fer]})}
@@ -54,6 +58,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,id=f.
  for(const c of f.querySelectorAll('[required]'))if(!c.value.trim()){c.focus();return}
  if(FO[id.slice(2)]()===false){atualiza();return}f.reset();atualiza();f.querySelector('input')?.focus({preventScroll:true})});
 document.addEventListener('keydown',e=>{if(e.target.id==='ct'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#f-cv').requestSubmit()}});
+document.addEventListener('toggle',e=>{const d=e.target.dataset?.det;if(d)vendo['d'+d]=e.target.open},true);
 addEventListener('hashchange',vai);
 setInterval(()=>{const k=K(new Date());if(k!==hoje){if(sel===hoje)sel=k;hoje=k;atualiza()}},30000);
 // ---------- início

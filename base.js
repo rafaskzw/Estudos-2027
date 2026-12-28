@@ -32,7 +32,8 @@ const folga=k=>{const f=todos('fol').find(f=>k>=f.d&&k<=f.f);if(f)return f.n;con
 const util=d=>d.getDay()%6>0&&!folga(K(d));
 // ritmo de um módulo com data: aulas que faltam divididas pelos dias úteis até lá
 const vistas=(m,v)=>{v=Math.max(0,Math.min(m.tot,v));return{...m,v,dh:hoje,vh:Math.max(0,(m.dh===hoje?m.vh||0:0)+v-m.v)}};
-const ritmo=m=>{if(!m.e||m.v>=m.tot)return null;const f=m.tot-m.v;if(m.e<hoje)return{n:f,txt:`O prazo era ${br(m.e)}. ${f===1?'Falta 1 aula':`Faltam ${f} aulas`}`};let u=0;for(let d=D(hoje);K(d)<=m.e;d=mais(d,1))if(util(d))u++;
+const feito=m=>m.v>=m.tot&&(!m.at||!!m.atv);
+const ritmo=m=>{if(!m.e||m.v>=m.tot)return null;const f=m.tot-m.v;if(m.i>hoje)return{n:0,txt:pl(f,'aula')};if(m.e<hoje)return{n:f,txt:`O prazo era ${br(m.e)}. ${f===1?'Falta 1 aula':`Faltam ${f} aulas`}`};let u=0;for(let d=D(hoje);K(d)<=m.e;d=mais(d,1))if(util(d))u++;
  const vh=m.dh===hoje?m.vh||0:0,meta=Math.ceil((f+vh)/Math.max(1,u));return{n:util(D(hoje))||!u?Math.max(0,meta-vh):0,txt:`${pl(meta,'aula')} por dia útil para concluir até ${br(m.e)}`}};
 const seq=()=>{const ds=new Set(estudo().map(x=>x.d));let s=0,d=D(hoje);if(!ds.has(hoje))d=mais(d,-1);for(;;d=mais(d,-1)){if(ds.has(K(d)))s++;else if(util(d))break}return s};
 // rotina: tarefa que se repete nos dias úteis; só vira registro próprio quando a pessoa marca ou começa
